@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="frame-src https://acceptable.a-ads.com; default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<title>CCcam connection errors: how to diagnose them | CCscan</title><meta name="description" content="CCcam not connecting? Diagnose DNS errors, timeouts, refused ports, failed logins and dropped sessions with simple Windows checks."><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ccscan.pages.dev/guides/cccam-connection-errors"><meta property="og:type" content="article"><meta property="og:site_name" content="CCscan"><meta property="og:title" content="CCcam connection errors: how to diagnose them"><meta property="og:description" content="CCcam not connecting? Diagnose DNS errors, timeouts, refused ports, failed logins and dropped sessions with simple Windows checks."><meta property="og:url" content="https://ccscan.pages.dev/guides/cccam-connection-errors"><meta property="og:image" content="https://ccscan.pages.dev/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ccscan.pages.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://ccscan.pages.dev/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "CCcam connection errors: how to diagnose them",
+     "item": "https://ccscan.pages.dev/guides/cccam-connection-errors"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "headline": "CCcam connection errors: how to diagnose them",
+   "description": "CCcam not connecting? Diagnose DNS errors, timeouts, refused ports, failed logins and dropped sessions with simple Windows checks.",
+   "url": "https://ccscan.pages.dev/guides/cccam-connection-errors",
+   "mainEntityOfPage": "https://ccscan.pages.dev/guides/cccam-connection-errors",
+   "image": "https://ccscan.pages.dev/og-image.png",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://ccscan.pages.dev/#org",
+    "name": "CCengine",
+    "url": "https://ccscan.pages.dev/",
+    "logo": "https://ccscan.pages.dev/icon-512.png",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "customer support",
+     "url": "https://t.me/ccscanpro"
+    }
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ccscan.pages.dev/#org",
+    "name": "CCengine",
+    "url": "https://ccscan.pages.dev/",
+    "logo": "https://ccscan.pages.dev/icon-512.png",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "customer support",
+     "url": "https://t.me/ccscanpro"
+    }
+   }
+  }
+ ]
+}
+</script>
+<style>body{margin:0;background:#ece9e2;color:#151515;font:17px/1.65 "Segoe UI",Tahoma,Arial,sans-serif}header{background:#0b1226;border-bottom:3px solid #2a7fd4;padding:14px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}header a{color:#dce7fb;text-decoration:none;font-size:15px}header .l{font-weight:900;font-size:26px;color:#fff;margin-right:auto}main{max-width:780px;margin:24px auto;background:#fff;border:1px solid #777;padding:24px clamp(18px,5vw,48px) 36px}h1{font-size:clamp(28px,5vw,38px);line-height:1.2;margin:.4em 0}h2{margin:1.6em 0 .4em;font-size:23px}a{color:#0b57b8}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #bbb;padding:8px 10px;text-align:left;vertical-align:top}th{background:#0b1226;color:#fff}.w{overflow-x:auto}pre{background:#0b1226;color:#e8eefc;padding:14px;overflow-x:auto}.m{color:#555;font-size:14px}.cta{background:#e5f1fb;border:1px solid #7fa6d4;padding:18px;margin-top:32px}.b{display:inline-block;background:#0b63c5;color:#fff;padding:10px 18px;text-decoration:none;font-weight:700;margin:4px 8px 4px 0}footer{max-width:780px;margin:auto;padding:0 20px 30px;font-size:13px;color:#444}</style></head><body>
+<header><a class="l" href="/">CCscan</a><a href="/#download">Download</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a></header>
+<main><nav class="m" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/guides/">Guides</a> › CCcam connection errors: how to diagnose them</nav>
+<h1>CCcam connection errors: how to diagnose them</h1><p class="m">By CCengine, the developer of CCscan · 23 December 2026</p>
+<p>&ldquo;It does not connect&rdquo; can mean four different things. Test in this order: name, port, login, stability. Each step rules out a cause.</p>
+<div class="w"><table><tr><th>What you see</th><th>Likely area</th><th>Check first</th></tr><tr><td>Host not found</td><td>DNS</td><td>Spelling and dynamic DNS record</td></tr><tr><td>Connection timed out</td><td>Firewall or routing</td><td>Port forwarding and server power</td></tr><tr><td>Connection refused</td><td>Service or port</td><td>Is the service running on that port?</td></tr><tr><td>Connected, login fails</td><td>Account</td><td>Username, password and user limit</td></tr><tr><td>Works, then drops</td><td>Stability</td><td>Packet loss, Wi-Fi and server logs</td></tr></table></div>
+<h2>1. Check the name</h2><p>In PowerShell, replace the example with your own host:</p><pre>Resolve-DnsName server.example.com</pre><p>If the address is old, your dynamic DNS client may not have updated it.</p>
+<h2>2. Check the port</h2><pre>Test-NetConnection server.example.com -Port 12000</pre><p><code>TcpTestSucceeded : True</code> means that something accepts connections on that port. It does not prove that the login works. If the result is False, test from the server&rsquo;s own network. If it works locally but not remotely, check port forwarding, the firewall and whether your internet provider uses carrier-grade NAT.</p>
+<h2>3. Check the login</h2><p>Usernames and passwords can be case-sensitive, and copied text can include a hidden space. Type them again. Then check in the server configuration that the account is enabled and is not already in use on another device.</p>
+<h2>4. Check stability</h2><p>If the login works but the session drops, scan several times and compare keepalive RTT, packet loss and jitter. Match the time of each drop with the server log. A server restart, a router reconnection and a weak wireless link can all look the same from the client.</p>
+<h2>Change one thing at a time</h2><p>Save a scan, make one change and scan again. CCscan&rsquo;s <em>Changes</em> tab then shows what was added or removed. If you ask someone for help, share the error and timings, never the password.</p><h2>Related guides</h2><ul><li><a href="/guides/check-cccam-line-windows">How to check a CCcam line on Windows</a></li><li><a href="/guides/monitor-cccam-server">How to monitor a CCcam server 24/7</a></li></ul><div class="cta"><strong>Test your own server with CCscan</strong><p>The free edition runs on Windows 10 and 11 without installation. PRO adds 24/7 monitoring and alerts, with a 24-hour free trial.</p><a class="b" href="/#download">Download free</a><a href="/#pricing">See PRO pricing</a></div></main>
+<footer>CCscan does not include or sell lines. Use it only with servers you own or are authorised to test. © 2026 CCengine.</footer></body></html>
